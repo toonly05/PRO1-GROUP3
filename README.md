@@ -2,7 +2,7 @@
 ## IDÉ
   
 ## målgrupp
-
+- Studenter på Mälardalens Universitet.
 
   
 ## SYFTE
