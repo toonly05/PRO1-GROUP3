@@ -1,4 +1,18 @@
+v49
+Vi går igenom projektet och bestämmer hur sensordatan ska visas. Sedan förbereder och håller vi vår presentation. Efteråt brainstormar vi idéer till ett GUI som visas på ett enkelt och tydligt sätt.
+
+tidsplan
 * 2/12-9/12 Skapande utav GUI och visualisering
  * 2/12 Vårat projekt
  * 3/12 Prepp och formgivning av våran presentation
+ * 4/12 presentation och brain storma för en GUI 
 
+mål för v50 
+bi vill sätta som mål för v50 att vi bygger vidare på det från v49. 
+
+mål. 
+* kunna ha en skiss på våran GUI.
+* hitta några library.
+* kolla efter bra områden för våra sensorer.
+
+tidsplan
