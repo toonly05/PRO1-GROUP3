@@ -1,0 +1,4 @@
+* 2/12-9/12 Skapande utav GUI och visualisering
+ * 2/12 Vårat projekt
+ * 3/12 Prepp och formgivning av våran presentation
+
