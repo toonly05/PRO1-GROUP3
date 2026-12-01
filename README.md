@@ -10,7 +10,9 @@
 
 
 
-## LÖSNING
 
-## GUI
+## Projektet I Praktik
+  ## GUI
+  ## SYSTEM
+  ## SENSORER
 
