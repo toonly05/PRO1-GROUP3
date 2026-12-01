@@ -12,7 +12,7 @@
 
 
 ## Projektet I Praktik
-  ## GUI
-  ## SYSTEM
-  ## SENSORER
+  ### GUI
+  ### SYSTEM
+  ### SENSORER
 
