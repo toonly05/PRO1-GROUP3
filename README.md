@@ -36,8 +36,7 @@ Ljud i rummet
       |
       V
       
-Visar lugnaste tider
-och platser för studier
+Visar lugnaste tider för studier
 ```
 ## målgrupp
 - Studenter på Mälardalens Universitet.
