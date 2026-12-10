@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>My Canvas Demo</title>
+</head> 
+<body>
+    <canvas id="myCanvas" width="300" height="200" ></canvas>
+    <script>
+        var canvas = document.getElementById('myCanvas');
+        var context = canvas.getContext('2d');
+    
+        context.moveTo(100, 10);
+        context.lineTo(100, 90);
+        context.lineWidth = 5;
+        context.strokeStyle = 'red';
+        context.stroke();
+        
+        context.fillStyle = 'black';
+        context.fillRect(30, 30, 50, 50);
+
+        context.moveTo(0, 50);
+        context.bezierCurveTo(75, 200, 125, -100, 200, 50);
+        context.stroke();
+
+        context.textAlign = 'left';
+        context.fillStyle = 'black';
+        context.fillText('text', 190, 90);
+        context.font = '16px Arial';
+
+    </script>
+</body>
+</html>

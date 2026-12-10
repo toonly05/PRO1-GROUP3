@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>My Canvas Demo</title>
+</head> 
+<body>
+    <div style="width: 87.5%;">
+        <canvas id="myCanvas" width="500" height="250"></canvas>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+    <script>
+      const config = {
+        type: 'doughnut',
+        data: {
+          labels: ['S', 'C', 'KD', 'L', 'MP', 'M', 'SD', 'V'],
+          datasets: [{
+            label: 'Riksdag 2026 Röster',
+            data: [1189598, 475780, 417490, 361187, 414307, 1343448, 1183248, 568781],
+            backgroundColor: ['#E8112D', '#009933', '#000077', '#006AB3', '#83CF39', '#52BDEC', '#DDDD00', '#DA291C']
+            
+          }]
+        },
+        options: {
+            circumference: 180,
+            rotation: -90,
+          responsive: true,
+          plugins: {
+            legend: {
+              position: 'top',
+              padding: 6,
+            },
+            title: {
+              display: true,
+              text: 'Riksdag 2026 Röster',
+              padding: {
+                top: 10,
+                bottom: 4,
+              },
+            },
+          },
+        },
+      };
+
+      new Chart(document.getElementById('myCanvas'), config);
+    </script>
+</body>
+</html>
