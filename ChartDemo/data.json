@@ -1,0 +1,10 @@
+{
+  "labels": ["Morgon", "Mitt på dagen", "Eftermiddag"],
+  "soundLevels": [45, 68, 55],
+  "details": {
+    "Morgon": {
+      "labels": ["07:00", "08:00", "09:00", "10:00", "11:00"],
+      "soundLevels": [35, 40, 55, 50, 46]
+    }
+  }
+}

@@ -1,47 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
 <head>
-    <title>My Canvas Demo</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ljudnivåer under dagen</title>
+    <link rel="stylesheet" href="style.css">
 </head> 
 <body>
-    <div style="width: 87.5%;">
-        <canvas id="myCanvas" width="500" height="250"></canvas>
+    <div class="chart-toolbar">
+        <button id="backButton" class="back-button" type="button" hidden>Tillbaka</button>
     </div>
+    <div class="chart-container">
+        <canvas id="myCanvas"></canvas>
+    </div>
+    <p id="chartError" role="alert" hidden></p>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
-    <script>
-      const config = {
-        type: 'doughnut',
-        data: {
-          labels: ['S', 'C', 'KD', 'L', 'MP', 'M', 'SD', 'V'],
-          datasets: [{
-            label: 'Riksdag 2026 Röster',
-            data: [1189598, 475780, 417490, 361187, 414307, 1343448, 1183248, 568781],
-            backgroundColor: ['#E8112D', '#009933', '#000077', '#006AB3', '#83CF39', '#52BDEC', '#DDDD00', '#DA291C']
-            
-          }]
-        },
-        options: {
-            circumference: 180,
-            rotation: -90,
-          responsive: true,
-          plugins: {
-            legend: {
-              position: 'top',
-              padding: 6,
-            },
-            title: {
-              display: true,
-              text: 'Riksdag 2026 Röster',
-              padding: {
-                top: 10,
-                bottom: 4,
-              },
-            },
-          },
-        },
-      };
-
-      new Chart(document.getElementById('myCanvas'), config);
-    </script>
+    <script src="function.js"></script>
 </body>
 </html>
