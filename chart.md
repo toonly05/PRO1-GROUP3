@@ -1,8 +1,10 @@
 # Chart.md, veckans lärodomar och diagram presentation
 
-## Underrubrik placeholder
+## Chart och hur det funkar
 
 ## Underrrubrik placeholder
+
+## Exempel graf relaterat till vårat projekt:
 
 ## Vidareutveckling
 
