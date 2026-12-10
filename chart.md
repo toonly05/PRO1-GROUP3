@@ -4,4 +4,7 @@
 
 ## Underrrubrik placeholder
 
-## Vidareutveckling och Vision
+## Vidareutveckling
+
+- Mätare som vissar den nuvarande ljudnivån
+- Gå in i detalj I diagrammet för att även kunna se specifika tider
