@@ -3,8 +3,8 @@
 ## Chart och hur det funkar
     - Grafer på webb kan skapas med ett js bibliotek från chart.js
     - En smidig och lättanvändlig lösning för visuella informationslösningar
+    - Visas genom en canvas yta 
 
-## Underrrubrik placeholder
 
 ## Exempel graf relaterat till vårat projekt:
 
