@@ -8,7 +8,7 @@ tidsplan
  * 4/12 presentation och brain storma för en GUI 
 
 mål för v50 
-bi vill sätta som mål för v50 att vi bygger vidare på det från v49. 
+vi vill sätta som mål för v50 att vi bygger vidare på det från v49. 
 
 mål. 
 * kunna ha en skiss på våran GUI.
@@ -16,3 +16,10 @@ mål.
 * kolla efter bra områden för våra sensorer.
 
 tidsplan
+
+mål 51 
+* bygga våran hemsida 
+* koppla hemsidan till våra sensorer 
+* utföra tester så att allting funkar 
+* deadline 17e ifall vi behöver fixa till något 
+* presentation 18e 
