@@ -29,7 +29,7 @@ const createChart = async () => {
     morningData.labels.length !== morningHours.length ||
     !morningHours.every((hour, index) => morningData.labels[index] === hour)
   ) {
-    throw new Error('data.json har ett ogiltigt format.');
+    throw new Error('data.json fel.');
   }
 
   const backButton = document.getElementById('backButton');
@@ -106,6 +106,6 @@ const createChart = async () => {
 createChart().catch((error) => {
   const chartError = document.getElementById('chartError');
   chartError.hidden = false;
-  chartError.textContent = 'Diagrammet kunde inte läsas in. Kontrollera data.json.';
+  chartError.textContent = 'Diagrammet kunde inte läsas in.';
   console.error('Kunde inte läsa in diagrammet:', error);
 });

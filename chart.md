@@ -1,6 +1,7 @@
 # Chart.md, veckans lärodomar och diagram presentation
 
 ## Chart och hur det funkar
+    - Grafer skapas genom ett javascript bibliotek från chart.js
 
 ## Underrrubrik placeholder
 
