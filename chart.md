@@ -1,7 +1,8 @@
 # Chart.md, veckans lärodomar och diagram presentation
 
 ## Chart och hur det funkar
-    - Grafer skapas genom ett javascript bibliotek från chart.js
+    - Grafer på webb kan skapas med ett js bibliotek från chart.js
+    - En smidig och lättanvändlig lösning för visuella informationslösningar
 
 ## Underrrubrik placeholder
 
