@@ -18,4 +18,4 @@
 - vi har tagit hänsyn till återkopplingen
 - förbättrad diagram
 - tillgängligheten
-- enklare navigering 
+- tydligare rekommendations linje 
