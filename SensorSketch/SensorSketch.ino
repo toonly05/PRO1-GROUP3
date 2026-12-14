@@ -1,7 +1,7 @@
 
 
 const int analogInPin = A0;
-const unsigned long sampleIntervalMs = 10000UL;
+const unsigned long sampleIntervalMs = 1000UL;
 const unsigned long averageWindowMs = 10UL * 60UL * 1000UL;
 
 unsigned long lastSampleAt = 0;
@@ -19,9 +19,13 @@ void loop() {
   const unsigned long now = millis();
 
   if (now - lastSampleAt >= sampleIntervalMs) {
-    sensorSum += analogRead(analogInPin);
+    const int sensorValue = analogRead(analogInPin);
+    sensorSum += sensorValue;
     sampleCount++;
     lastSampleAt = now;
+
+    Serial.print("Current sensor reading: ");
+    Serial.println(sensorValue);
   }
 
   if (now - windowStartAt >= averageWindowMs) {
