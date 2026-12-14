@@ -1,0 +1,17 @@
+{
+  "labels": ["Morgon", "Mitt på dagen", "Eftermiddag"],
+  "datasets": [
+    {
+      "label": " Förväntad Ljudnivå (dB)",
+      "data": [45, 68, 55],
+      "grouped": false,
+      "order": 1
+    },
+    {
+      "label": "Uppmätt Ljudnivå (dB)",
+      "data": [50, 63, 60],
+      "grouped": false,
+      "order": 0
+    }
+  ]
+}
