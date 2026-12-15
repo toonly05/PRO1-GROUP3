@@ -1,5 +1,9 @@
 {
-  "labels": ["Morgon", "Mitt på dagen", "Eftermiddag"],
+  "labels": [
+    ["Förmiddag", "08–11"],
+    ["Lunch", "11–14"],
+    ["Eftermiddag", "14–17"]
+  ],
   "datasets": [
     {
       "label": " Förväntad Ljudnivå (dB)",
@@ -9,9 +13,29 @@
     },
     {
       "label": "Uppmätt Ljudnivå (dB)",
-      "data": [50, 63, 60],
+      "data": [49, 68, 60],
       "grouped": false,
       "order": 0
+    }
+  ],
+  "hourly": [
+    {
+      "label": "Förmiddag, 08–11",
+      "labels": ["08:00", "09:00", "10:00"],
+      "expected": [42, 45, 48],
+      "measured": [46, 49, 52]
+    },
+    {
+      "label": "Lunch, 11–14",
+      "labels": ["11:00", "12:00", "13:00"],
+      "expected": [67, 68, 69],
+      "measured": [66, 68, 70]
+    },
+    {
+      "label": "Eftermiddag, 14–17",
+      "labels": ["14:00", "15:00", "16:00"],
+      "expected": [52, 55, 58],
+      "measured": [57, 60, 63]
     }
   ]
 }

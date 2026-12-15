@@ -1,13 +1,253 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="sv">
+  <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="theme-color" content="#f5f6fa">
+    <title>Din studietrivsel – Ljudlogg</title>
+    <link rel="stylesheet" href="style.css">
   </head>
   <body>
-    <canvas id="myChart" width="400" height="200"></canvas>
-    <p id="chartError" role="alert" hidden></p>
+    <main class="dashboard">
+      <!-- Sidhuvud och veckans datumöversikt -->
+      <header class="page-header">
+        <!-- <div class="brand">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>Ljudlogg</span>
+        </div> -->
+        <h1>Din Studietrivsel</h1>
+        <p>Följ ljudnivåerna i din studiemiljö, dag för dag.</p>
+      </header>
+
+      <!-- Dagknapparna väljer datum; exempelvärdena delas mellan veckans dagar. -->
+      <section class="day-picker card" aria-labelledby="day-picker-title">
+        <div class="day-picker-heading">
+          <div class="day-picker-title">
+            <h2 id="day-picker-title">Välj dag</h2>
+            <span class="week-badge">Vecka 51</span>
+          </div>
+          <p class="date-range">14–20 December 2026</p>
+        </div>
+        <div class="day-list" role="group" aria-label="Välj dag, vecka 51">
+          <button class="day-tile" type="button" aria-label="Måndag 14 december" aria-pressed="false" data-day="Måndag 14 december">Mån<strong>14</strong></button>
+          <button class="day-tile" type="button" aria-label="Tisdag 15 december" aria-pressed="false" data-day="Tisdag 15 december">Tis<strong>15</strong></button>
+          <button class="day-tile is-selected" type="button" aria-label="Onsdag 16 december" aria-pressed="true" data-day="Onsdag 16 december">Ons<strong>16</strong></button>
+          <button class="day-tile" type="button" aria-label="Torsdag 17 december" aria-pressed="false" data-day="Torsdag 17 december">Tor<strong>17</strong></button>
+          <button class="day-tile" type="button" aria-label="Fredag 18 december" aria-pressed="false" data-day="Fredag 18 december">Fre<strong>18</strong></button>
+          <button class="day-tile" type="button" aria-label="Lördag 19 december" aria-pressed="false" data-day="Lördag 19 december">Lör<strong>19</strong></button>
+          <button class="day-tile" type="button" aria-label="Söndag 20 december" aria-pressed="false" data-day="Söndag 20 december">Sön<strong>20</strong></button>
+        </div>
+      </section>
+
+      <!-- Daglig sammanfattning och panel för timvärden -->
+      <div class="content-grid">
+        <section class="chart-card card" aria-labelledby="daily-title">
+          <div class="section-heading">
+            <h2 id="daily-title">Förväntad ljudnivå under dagen</h2>
+            <p id="daily-subtitle">Onsdag 16 december · Korridor 3C · exempeldata</p>
+          </div>
+          <!-- Förklarar den streckade gränsen som ritas i diagrammet. -->
+          <p class="threshold-note">
+            <span class="threshold-key" aria-hidden="true"></span>
+            <span>Över strecket är det ej studiero.</span>
+          </p>
+          <div class="canvas-wrap">
+            <canvas id="myChart" role="img" aria-label="Stapeldiagram över förväntad och uppmätt ljudnivå. Klicka på en stapel för att visa timvärden.">
+              Stapeldiagram över förväntad och uppmätt ljudnivå.
+            </canvas>
+          </div>
+          <p id="chartError" class="chart-error" role="alert" hidden></p>
+          <p id="chartStatus" class="visually-hidden" aria-live="polite"></p>
+        </section>
+
+        <section class="detail-card card" aria-labelledby="detail-title">
+          <div class="section-heading">
+            <h2 id="detail-title">Ljudnivå timme för timme</h2>
+            <p id="detail-subtitle">Onsdag 16 december</p>
+          </div>
+          <div class="detail-empty" id="detail-empty" aria-live="polite">
+            <span class="empty-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+            <h3 id="empty-title">Välj en period</h3>
+            <p id="empty-description">Klicka på en stapel i diagrammet för att se timvärden för perioden.</p>
+          </div>
+          <div class="hourly-chart-wrap" id="hourlyChartWrap" hidden>
+            <canvas id="hourlyChart" role="img" aria-label="Timvis jämförelse mellan förväntad och uppmätt ljudnivå.">
+              Timvis jämförelse mellan förväntad och uppmätt ljudnivå.
+            </canvas>
+          </div>
+        </section>
+      </div>
+
+      <!-- Sidfoten är dold tills exempeltexten behövs igen. -->
+      <footer class="page-footer">
+        <strong>Exempeldata</strong>
+        <span>Värdena är exempel från referensbilden och delas mellan veckans dagar.</span>
+      </footer>
+      
+    </main>
+    <!-- Chart.js ritar diagrammet från data.json via function.js. -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+    <!-- Anpassa Chart.js till referensbilden utan att ändra den externa diagramkoden. -->
+    <script>
+      // Gemensam typografi, färgskala och legend för diagrammet.
+      Chart.defaults.font.family = 'Inter, "Segoe UI", Arial, sans-serif';
+      Chart.defaults.font.size = 10;
+      Chart.defaults.color = "#606780";
+      Chart.defaults.borderColor = "#e8eaf1";
+      Chart.defaults.datasets.bar.categoryPercentage = 0.9;
+      Chart.defaults.datasets.bar.barPercentage = 0.9;
+      Chart.defaults.datasets.bar.borderRadius = 5;
+      Chart.defaults.datasets.bar.borderSkipped = "bottom";
+      Chart.defaults.plugins.legend.position = "top";
+      Chart.defaults.plugins.legend.align = "start";
+      Chart.defaults.plugins.legend.labels.boxWidth = 9;
+      Chart.defaults.plugins.legend.labels.boxHeight = 9;
+      Chart.defaults.plugins.legend.labels.usePointStyle = true;
+      Chart.defaults.plugins.legend.labels.pointStyle = "rect";
+      Chart.defaults.plugins.legend.labels.padding = 14;
+      Chart.defaults.plugins.title.color = "#191a2d";
+
+      // Gränsen för rött sammanfaller med strecklinjen för ej studiero.
+      const studyQuietLimit = 60;
+      const chartMaxLevel = 70;
+      const hourlyChartCanvas = document.getElementById("hourlyChart");
+      const hourlyChartWrap = document.getElementById("hourlyChartWrap");
+      const detailEmpty = document.getElementById("detail-empty");
+      const detailSubtitle = document.getElementById("detail-subtitle");
+      const dailySubtitle = document.getElementById("daily-subtitle");
+      const chartStatus = document.getElementById("chartStatus");
+      const dayButtons = Array.from(document.querySelectorAll(".day-tile"));
+      let selectedDayLabel = detailSubtitle.textContent;
+      const dailySubtitleExtra = dailySubtitle.textContent.split("·").slice(1).join(" · ").trim();
+      let selectedPeriodLabel = null;
+      let hourlyChartInstance = null;
+
+      function colorForLevel(level) {
+        if (level < 50) return "#31966f";
+        if (level <= studyQuietLimit) return "#eaaa35";
+        return "#d6575a";
+      }
+
+      function showHourlyChart(mainChart, periodIndex) {
+        const period = mainChart.data.hourly[periodIndex];
+        if (!period) return;
+
+        const hourlyData = {
+          labels: period.labels,
+          datasets: [
+            {
+              label: "Förväntad ljudnivå",
+              data: period.expected,
+              backgroundColor: "#75819d"
+            },
+            {
+              label: "Uppmätt ljudnivå",
+              data: period.measured,
+              backgroundColor: period.measured.map(colorForLevel)
+            }
+          ]
+        };
+
+        detailEmpty.hidden = true;
+        hourlyChartWrap.hidden = false;
+        selectedPeriodLabel = period.label;
+        detailSubtitle.textContent = `${selectedDayLabel} · ${period.label} · exempelvärden`;
+        chartStatus.textContent = `${selectedDayLabel}, ${period.label} vald. Timdiagrammet visar exempelvärden.`;
+
+        if (hourlyChartInstance) {
+          hourlyChartInstance.data = hourlyData;
+          hourlyChartInstance.update();
+          return;
+        }
+
+        hourlyChartInstance = new Chart(hourlyChartCanvas, {
+          type: "bar",
+          data: hourlyData,
+          options: {
+            responsive: true,
+            maintainAspectRatio: false
+          }
+        });
+      }
+
+      dayButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          dayButtons.forEach((dayButton) => {
+            const isSelected = dayButton === button;
+            dayButton.classList.toggle("is-selected", isSelected);
+            dayButton.setAttribute("aria-pressed", String(isSelected));
+          });
+
+          selectedDayLabel = button.dataset.day;
+          dailySubtitle.textContent = dailySubtitleExtra
+            ? `${selectedDayLabel} · ${dailySubtitleExtra}`
+            : `${selectedDayLabel} · exempeldata`;
+          detailSubtitle.textContent = selectedPeriodLabel
+            ? `${selectedDayLabel} · ${selectedPeriodLabel} · exempelvärden`
+            : selectedDayLabel;
+          chartStatus.textContent = `${selectedDayLabel} vald. Samma exempelvärden visas för veckans dagar.`;
+        });
+      });
+
+      Chart.register({
+        id: "study-dashboard-chart",
+        beforeInit(chart) {
+          chart.data.datasets.forEach((dataset, index) => {
+            dataset.grouped = true;
+            dataset.order = index;
+            dataset.label = dataset.label.replace(/\s*\(dB\)/gi, "").trim();
+            // Förväntad nivå är grå; uppmätt nivå färgas efter ljudnivå.
+            if (index === 0) {
+              dataset.backgroundColor = "#75819d";
+            } else {
+              dataset.backgroundColor = dataset.data.map(colorForLevel);
+            }
+          });
+
+          chart.options.maintainAspectRatio = false;
+          chart.options.plugins.title.display = false;
+          chart.options.plugins.legend.position = "top";
+          chart.options.plugins.legend.align = "start";
+          chart.options.scales.x.grid.display = false;
+          chart.options.scales.x.border.display = false;
+          chart.options.scales.y.beginAtZero = true;
+          chart.options.scales.y.max = chartMaxLevel;
+          chart.options.scales.y.ticks.stepSize = 10;
+          chart.options.scales.y.grid.color = "#e8eaf1";
+          chart.options.scales.y.border.display = false;
+        },
+        afterInit(chart) {
+          if (chart.canvas.id !== "myChart") return;
+
+          chart.canvas.addEventListener("click", (event) => {
+            const points = chart.getElementsAtEventForMode(
+              event,
+              "nearest",
+              { intersect: true },
+              true
+            );
+            if (points.length) showHourlyChart(chart, points[0].index);
+          });
+        },
+        afterDatasetsDraw(chart) {
+          // Rita gränsen efter staplarna så att den alltid syns ovanpå diagrammet.
+          const area = chart.chartArea;
+          const y = chart.scales.y.getPixelForValue(studyQuietLimit);
+          if (!area || y < area.top || y > area.bottom) return;
+
+          const context = chart.ctx;
+          context.save();
+          context.beginPath();
+          context.setLineDash([6, 4]);
+          context.strokeStyle = "#d6575a";
+          context.lineWidth = 2;
+          context.moveTo(area.left, y);
+          context.lineTo(area.right, y);
+          context.stroke();
+          context.restore();
+        }
+      });
+    </script>
     <script src="function.js"></script>
   </body>
 </html>

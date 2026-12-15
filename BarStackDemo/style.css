@@ -1,0 +1,194 @@
+:root {
+  color-scheme: light;
+  font: 400 16px Inter, "Segoe UI", Arial, sans-serif;
+  color: #191a2d;
+  background: #1c1c1f;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --ink: #191a2d;
+  --muted: #606780;
+  --purple: #4a3999;
+  --border: #e0e3ed;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: #f5f6fa;
+}
+
+h1, h2, h3, p { margin-top: 0; }
+
+/* Huvudrubrik och veckans datumrutor */
+.dashboard {
+  width: min(100%, 1440px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 36px);
+  background: #f5f6fa;
+}
+
+.page-header { margin-bottom: 20px; }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 7px;
+  color: #40309a;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.brand-mark, .empty-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.brand-mark { width: 15px; height: 15px; align-items: end; }
+.brand-mark i, .empty-icon span {
+  display: block;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--purple);
+}
+
+.brand-mark i:nth-child(1), .empty-icon span:nth-child(1) { height: 8px; }
+.brand-mark i:nth-child(2), .empty-icon span:nth-child(2) { height: 13px; }
+.brand-mark i:nth-child(3), .empty-icon span:nth-child(3) { height: 10px; }
+
+.page-header h1 {
+  margin-bottom: 5px;
+  font-size: clamp(30px, 4vw, 40px);
+  font-weight: 750;
+  letter-spacing: -.045em;
+  line-height: 1.12;
+}
+
+.page-header > p { margin-bottom: 0; color: var(--muted); font-size: 15px; }
+/* Gemensamt utseende för de vita innehållskorten. */
+.card { border: 1px solid var(--border); border-radius: 16px; background: #fff; }
+
+.day-picker { margin-bottom: 20px; padding: 18px 20px 17px; }
+.day-picker-heading, .day-picker-title { display: flex; align-items: center; }
+.day-picker-heading { justify-content: space-between; gap: 16px; margin-bottom: 13px; }
+.day-picker-title { gap: 10px; }
+
+.day-picker h2, .section-heading h2 {
+  margin-bottom: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+
+.week-badge {
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: #eeeafb;
+  color: #40309a;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.date-range { margin-bottom: 0; color: #4e5570; font-size: 13px; }
+.day-list { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 7px; }
+
+.day-tile {
+  display: flex;
+  min-height: 53px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 4px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #f7f7fb;
+  color: #555b72;
+  font: inherit;
+  font-size: 11px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.day-tile strong { color: var(--ink); font-size: 16px; font-weight: 650; line-height: 1; }
+.day-tile.is-selected { border-color: var(--purple); background: var(--purple); color: #fff; }
+.day-tile.is-selected strong { color: #fff; }
+.day-tile:hover:not(.is-selected) { border-color: #aaa1d8; background: #f0eef9; }
+.day-tile:focus-visible { outline: 3px solid #8a7bd0; outline-offset: 2px; }
+
+/* Diagram och timvis detaljpanel */
+.content-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; gap: 14px; }
+.chart-card, .detail-card { min-width: 0; padding: 20px; }
+.section-heading h2 { margin-bottom: 4px; font-size: 18px; }
+.section-heading p { margin-bottom: 0; color: var(--muted); font-size: 12px; }
+/* Förklaringsstrecket matchar gränslinjen som ritas på canvasen. */
+.threshold-note { display: flex; align-items: center; gap: 7px; margin: 10px 0 0; color: #a13d42; font-size: 11px; }
+.threshold-key { width: 20px; border-top: 2px dashed #d6575a; }
+.canvas-wrap, .hourly-chart-wrap { position: relative; height: 230px; }
+.hourly-chart-wrap { margin-top: 14px; }
+#myChart, #hourlyChart { display: block; width: 100%; height: 100%; }
+#myChart { cursor: pointer; }
+.detail-empty[hidden], .hourly-chart-wrap[hidden] { display: none; }
+.chart-error { margin: 8px 0 0; color: #a42831; font-size: 13px; }
+
+.detail-empty {
+  display: flex;
+  min-height: 209px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 14px;
+  padding: 20px;
+  border-radius: 13px;
+  background: #f7f5fc;
+  text-align: center;
+}
+
+.empty-icon {
+  width: 42px;
+  height: 42px;
+  gap: 3px;
+  margin-bottom: 13px;
+  border-radius: 12px;
+  background: #eeeafb;
+}
+
+.empty-icon span { width: 5px; }
+.empty-icon span:nth-child(1) { height: 11px; }
+.empty-icon span:nth-child(2) { height: 20px; }
+.empty-icon span:nth-child(3) { height: 15px; }
+.detail-empty h3 { margin-bottom: 7px; font-size: 16px; font-weight: 700; }
+.detail-empty p { max-width: 310px; margin-bottom: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+
+/* Styling för sidfoten om den kommenterade HTML-markupen aktiveras igen. */
+.page-footer { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.page-footer strong { color: #40309a; font-weight: 700; }
+
+/* Behåll innehållet tillgängligt för skärmläsare utan att visa det visuellt. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+
+/* Stapla panelerna när skärmen blir smal */
+@media (max-width: 760px) {
+  .dashboard { padding: 26px 20px; }
+  .content-grid { grid-template-columns: 1fr; }
+  .day-picker { padding: 16px; }
+}
+
+@media (max-width: 480px) {
+  body { padding: 0; }
+  .dashboard { min-height: 100vh; padding: 24px 14px; }
+  .day-picker-heading { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .day-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .chart-card, .detail-card { padding: 16px; }
+  .section-heading h2 { font-size: 16px; }
+  .canvas-wrap, .hourly-chart-wrap { height: 210px; }
+}
+
