@@ -56,23 +56,45 @@ Ett textformat för data som är lätt att spara och flytta mellan enheter.
 Ett JavaScript-bibliotek som ritar diagram på ett canvas.
 
 #### 5. HTML och CSS
-- HTML bygger webbsidan: rubrik, dagväljare och diagram
-- CSS ger sidan utseende: färger, den streckade linjen och markeringen av vald dag
 
-**HTML**
+HTML och CSS är två grundläggande språk som används för att bygga och utforma webbsidor. De arbetar tillsammans men har olika uppgifter.
 
-Bygger sidans struktur.
+**HTML – sidans struktur**
 
-**CSS**
+- HTML (HyperText Markup Language) används för att bygga upp innehållet och strukturen på en webbsida.
 
-Styr färger, typsnitt och layout.
+- Man kan se HTML som sidans grund. Det bestämmer vilka delar som ska finnas på sidan.
 
+I vår webbsida används HTML för att skapa:
+- Rubriker och texter
+- Dagväljaren där användaren kan välja en dag
+- Platsen där diagrammet visas
+
+**CSS – sidans utseende**
+
+- CSS (Cascading Style Sheets) används för att bestämma hur webbsidan ska se ut. Det gör sidan mer lättläst och visuellt tilltalande.
+
+CSS styr exempelvis:
+- Färger och bakgrund
+- Typsnitt och textstorlekar
+- Storlek och placering av olika element
+- Den streckade linjen i diagrammet
+- Markeringen som visar vilken dag som är vald
+
+**Hur HTML och CSS samarbetar**
+
+- HTML skapar innehållet och strukturen
+- CSS bestämmer hur innehållet presenteras för användaren.
+
+**HTML och CSS kan enkelt bli sammanfatta på detta viss:**
+- **HTML:** Bestämmer vad som finns på sidan.
+- **CSS:** Bestämmer hur sidan ser ut.
 ## Material (BOM)
 
 |  |
 |---|
 | Mikroprocessor: NodeMCU (ESP8266) |
-| Ljudsensor (modell ?) |
+| [Ljudsensor](https://diyables.io/products/sound-sensor-sound-detector) |
 | USB-kabel |
 | Breadboard (kopplingsdäck) |
 | Matlåda med hål i, för att skydda komponenterna |
