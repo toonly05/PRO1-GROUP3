@@ -34,7 +34,6 @@ Mäter något i omgivningen, här ljudnivån.
 #### 3. Node-RED
 - Node-RED tar emot mätvärden från ESP8266 via USB
 - Node-RED skickar mätvärdena vidare till webbappen
-- MQTT används inte i den här lösningen
 
 **Node-RED**
 
@@ -43,13 +42,13 @@ Ett grafiskt verktyg där man kopplar ihop flöden för att ta emot och skicka v
 #### 4. JSON och Chart.js
 - Webbsidan visar exempeldata tills sensorn skickar mätvärden
 - Hämtar mätvärden från Node-RED och uppdaterar stapeldiagrammet
-- Värdena visas på en skala från 0 till 70.
-- Gröna staplar visar värden under 50, orange 50–60 och röda över 60
+- Gröna staplar visar god studiero, orange medel studiero och röda anser inte god studiero
 - Läs mer om anslutningen i [SENSOR_SETUP.md](./BarStackDemo/SENSOR_SETUP.md)
 
 **JSON**
 
 Ett textformat för data som är lätt att spara och flytta mellan enheter.
+Kan omvandlas till javascript object
 
 **Chart.js**
 
@@ -96,5 +95,5 @@ CSS styr exempelvis:
 | [Ljudsensor](https://diyables.io/products/sound-sensor-sound-detector) |
 | USB-kabel |
 | Breadboard (kopplingsdäck) |
-| Matlåda med hål i, för att skydda komponenterna |
+| Matlåda med hål i, för att skydda komponenterna, Clas Ohlson |
 | Kopplingskablar (jumper wires) som ger ström mellan kortet och sensorn |
