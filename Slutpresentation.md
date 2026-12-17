@@ -64,7 +64,7 @@ HTML och CSS är två grundläggande språk som används för att bygga och utfo
 - Man kan se HTML som sidans grund. Det bestämmer vilka delar som ska finnas på sidan.
 
 I vår webbsida används HTML för att skapa:
-- Rubriker och texter
+- Rubriker och text
 - Dagväljaren där användaren kan välja en dag
 - Platsen där diagrammet visas
 
