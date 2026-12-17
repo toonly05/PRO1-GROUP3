@@ -82,4 +82,3 @@ uppdatera motsvarande tidsperiod (08:00–11:00, 11:00–14:00 eller 14:00–17:
 Perioder utan sensorvärden fortsätter att visa exempelvärden från `data.json`;
 statusen under diagrammet visar detta. Timdiagrammet visar också fortsatt
 exempelvärden.
-
