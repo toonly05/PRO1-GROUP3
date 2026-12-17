@@ -1,10 +1,10 @@
 # din studiero 
 
-Vi mäter ljudnivån på campus och visar när det är lugnast, så att studenter kan hitta en bra tid att plugga.
+Vi mäter ljudaktivitet på campus och visar när det är lugnast, så att studenter kan hitta en bra tid att plugga.
 
 ## Idé
 
-- En ljudsensor kopplad till en mikroprocessor mäter ljudnivån under längre tid
+- En ljudsensor kopplad till en mikroprocessor mäter ljudaktiviteten i ett område
 - Datan visas i en webbapp
 - Man kan se vilka tider och dagar det är lugnt
 
@@ -12,13 +12,13 @@ Vi mäter ljudnivån på campus och visar när det är lugnast, så att studente
 - Skapade repot och skrev README med idé, målgrupp och syfte
 - Delade upp arbetet i GUI, System och Sensorer
 - Användare: studenter på MDU som vill hitta en lugn tid att studera
-- Anpassning till användaren: färgkodad ljudnivå, så att man ser direkt om det är lugnt
+- Anpassning till användaren: färgkodad ljudaktivitet, så att man ser direkt om det är lugnt
 - Kunskap hos användaren, vilka tider och dagar som är lugna, så att man kan planera sin studietid
 
 #### 2. Sensor och mikroprocessor
-- Läser av sensorn varje sekund
-- Räknar ut ett medelvärde över 10 minuter, så att enstaka ljud inte påverkar för mycket
-- Skriver ut resultatet som JSON på seriell port
+- Läser av sensorn var 250:e millisekund
+- Räknar ut ett medelvärde under 10 minuter
+- Skickar medelvärdet som JSON via USB
 - (Ljudsensor, vilken modell ?)
 
 **Mikroprocessor**
@@ -29,23 +29,21 @@ En liten dator som läser av sensorer och kör vårt program. Vi använde en ESP
 
 Mäter något i omgivningen, här ljudnivån.
 
-#### 3. MQTT och Node-RED
-- Använde MQTT för att skicka datan vidare
-- Använde Node-RED för att ta emot och bearbeta datan innan den visades
-- (MQTT, vilken broker och vilket topic ?)
-
-**MQTT**
-
-Ett sätt för enheter att skicka meddelanden. En enhet publicerar data på ett topic via en broker.
+#### 3. Node-RED
+- Node-RED tar emot mätvärden från ESP8266 via USB
+- Node-RED skickar mätvärdena vidare till webbappen
+- MQTT används inte i den här lösningen
 
 **Node-RED**
 
-Ett grafiskt verktyg där man kopplar ihop flöden för att ta emot, bearbeta och skicka vidare data.
+Ett grafiskt verktyg där man kopplar ihop flöden för att ta emot och skicka vidare data.
 
 #### 4. JSON och Chart.js
-- Diagramdatan ligger i en JSON-fil
-- Hämtar den med `fetch` och ritar ett stapeldiagram med Chart.js
-- Staplarna är gröna under 50, orange under 65 och röda över det
+- Webbsidan visar exempeldata tills sensorn skickar mätvärden
+- Hämtar mätvärden från Node-RED och uppdaterar stapeldiagrammet
+- Värdena visas på en skala från 0 till 70.
+- Gröna staplar visar värden under 50, orange 50–60 och röda över 60
+- Läs mer om anslutningen i [SENSOR_SETUP.md](./BarStackDemo/SENSOR_SETUP.md)
 
 **JSON**
 

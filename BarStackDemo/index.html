@@ -43,7 +43,7 @@
       <div class="content-grid">
         <section class="chart-card card" aria-labelledby="daily-title">
           <div class="section-heading">
-            <h2 id="daily-title">Förväntad ljudnivå under dagen</h2>
+            <h2 id="daily-title">Ljudaktivitet under dagen</h2>
             <p id="daily-subtitle">Onsdag 16 december · Korridor 3C · exempeldata</p>
           </div>
           <!-- Förklarar den streckade gränsen som ritas i diagrammet. -->
@@ -52,17 +52,18 @@
             <span>Över strecket är det ej studiero.</span>
           </p>
           <div class="canvas-wrap">
-            <canvas id="myChart" role="img" aria-label="Stapeldiagram över förväntad och uppmätt ljudnivå. Klicka på en stapel för att visa timvärden.">
-              Stapeldiagram över förväntad och uppmätt ljudnivå.
+            <canvas id="myChart" role="img" aria-label="Stapeldiagram över förväntad och uppmätt ljudaktivitet på en sensorbaserad skala från 0 till 70, inte decibel. Klicka på en stapel för att visa timvärden.">
+              Stapeldiagram över förväntad och uppmätt ljudaktivitet på en sensorbaserad skala från 0 till 70, inte decibel.
             </canvas>
           </div>
+          <p id="sensorStatus" class="sensor-status" role="status" aria-live="polite">Visar exempeldata medan sensorn ansluts.</p>
           <p id="chartError" class="chart-error" role="alert" hidden></p>
           <p id="chartStatus" class="visually-hidden" aria-live="polite"></p>
         </section>
 
         <section class="detail-card card" aria-labelledby="detail-title">
           <div class="section-heading">
-            <h2 id="detail-title">Ljudnivå timme för timme</h2>
+            <h2 id="detail-title">Ljudaktivitet timme för timme</h2>
             <p id="detail-subtitle">Onsdag 16 december</p>
           </div>
           <div class="detail-empty" id="detail-empty" aria-live="polite">
@@ -71,8 +72,8 @@
             <p id="empty-description">Klicka på en stapel i diagrammet för att se timvärden för perioden.</p>
           </div>
           <div class="hourly-chart-wrap" id="hourlyChartWrap" hidden>
-            <canvas id="hourlyChart" role="img" aria-label="Timvis jämförelse mellan förväntad och uppmätt ljudnivå.">
-              Timvis jämförelse mellan förväntad och uppmätt ljudnivå.
+            <canvas id="hourlyChart" role="img" aria-label="Timvis jämförelse mellan förväntad och uppmätt ljudaktivitet.">
+              Timvis jämförelse mellan förväntad och uppmätt ljudaktivitet.
             </canvas>
           </div>
         </section>
@@ -136,12 +137,12 @@
           labels: period.labels,
           datasets: [
             {
-              label: "Förväntad ljudnivå",
+              label: "Förväntad ljudaktivitet",
               data: period.expected,
               backgroundColor: "#75819d"
             },
             {
-              label: "Uppmätt ljudnivå",
+              label: "Uppmätt ljudaktivitet",
               data: period.measured,
               backgroundColor: period.measured.map(colorForLevel)
             }
@@ -195,8 +196,8 @@
           chart.data.datasets.forEach((dataset, index) => {
             dataset.grouped = true;
             dataset.order = index;
-            dataset.label = dataset.label.replace(/\s*\(dB\)/gi, "").trim();
-            // Förväntad nivå är grå; uppmätt nivå färgas efter ljudnivå.
+            dataset.label = dataset.label.trim();
+            // Förväntad nivå är grå; uppmätt nivå färgas efter ljudaktivitet.
             if (index === 0) {
               dataset.backgroundColor = "#75819d";
             } else {
