@@ -19,13 +19,15 @@ Vi mäter ljudaktivitet på campus och visar när det är lugnast, så att stude
 - Läser av sensorn var 250:e millisekund
 - Räknar ut ett medelvärde under 10 minuter
 - Skickar medelvärdet som JSON via USB
-- (Ljudsensor, vilken modell ?)
+- DIYables
 
 **Mikroprocessor**
 
 En liten dator som läser av sensorer och kör vårt program. Vi använde en ESP8266 på ett NodeMCU-kort, som har inbyggt wifi.
 
 **Sensor**
+<img width="312" height="134" alt="Skärmbild 2026-12-17 095628" src="https://github.com/user-attachments/assets/5bcb09fd-81fd-4cd1-b48b-bba30dffa8e2" />
+
 
 Mäter något i omgivningen, här ljudnivån.
 
@@ -64,7 +66,7 @@ HTML och CSS är två grundläggande språk som används för att bygga och utfo
 - Man kan se HTML som sidans grund. Det bestämmer vilka delar som ska finnas på sidan.
 
 I vår webbsida används HTML för att skapa:
-- Rubriker och texter
+- Rubriker och text
 - Dagväljaren där användaren kan välja en dag
 - Platsen där diagrammet visas
 
@@ -76,7 +78,6 @@ CSS styr exempelvis:
 - Färger och bakgrund
 - Typsnitt och textstorlekar
 - Storlek och placering av olika element
-- Den streckade linjen i diagrammet
 - Markeringen som visar vilken dag som är vald
 
 **Hur HTML och CSS samarbetar**
