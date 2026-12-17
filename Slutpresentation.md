@@ -76,7 +76,6 @@ CSS styr exempelvis:
 - Färger och bakgrund
 - Typsnitt och textstorlekar
 - Storlek och placering av olika element
-- Den streckade linjen i diagrammet
 - Markeringen som visar vilken dag som är vald
 
 **Hur HTML och CSS samarbetar**
