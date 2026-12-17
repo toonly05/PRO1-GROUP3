@@ -137,6 +137,7 @@ h1, h2, h3, p { margin-top: 0; }
 #myChart, #hourlyChart { display: block; width: 100%; height: 100%; }
 #myChart { cursor: pointer; }
 .detail-empty[hidden], .hourly-chart-wrap[hidden] { display: none; }
+.sensor-status { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
 .chart-error { margin: 8px 0 0; color: #a42831; font-size: 13px; }
 
 .detail-empty {

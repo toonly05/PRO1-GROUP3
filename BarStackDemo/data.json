@@ -6,13 +6,13 @@
   ],
   "datasets": [
     {
-      "label": " Förväntad Ljudnivå (dB)",
+      "label": "Förväntad ljudaktivitet (exempel)",
       "data": [45, 68, 55],
       "grouped": false,
       "order": 1
     },
     {
-      "label": "Uppmätt Ljudnivå (dB)",
+      "label": "Uppmätt ljudaktivitet",
       "data": [49, 68, 60],
       "grouped": false,
       "order": 0
