@@ -1,4 +1,4 @@
-# din studiero 
+# Din Studietrivsel
 
 Vi mäter ljudaktivitet på campus och visar när det är lugnast, så att studenter kan hitta en bra tid att plugga.
 
