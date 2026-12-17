@@ -19,7 +19,29 @@ Vi mäter ljudaktivitet på campus och visar när det är lugnast, så att stude
 - Läser av sensorn var 250:e millisekund
 - Räknar ut ett medelvärde under 10 minuter
 - Skickar medelvärdet som JSON via USB
-  
+
+Exempel på en avläsning:
+
+```json
+{
+  "type": "sample",
+  "sensor_value": 487,
+  "activity_level": 31.79
+}
+```
+
+Efter 10 minuter skickas ett medelvärde:
+
+```json
+{
+  "type": "average",
+  "window_start_ms": 0,
+  "window_end_ms": 600000,
+  "average_level": 14.22,
+  "average_sensor": 240.0,
+  "samples": 2400
+}
+```
 
 **Mikroprocessor**
 
@@ -42,6 +64,39 @@ Mäter något i omgivningen, här ljudnivån.
 **Node-RED**
 
 Ett grafiskt verktyg där man kopplar ihop flöden för att ta emot och skicka vidare data.
+
+Node-RED kopplar ihop den seriella datan och HTTP API:et:
+
+```text
+Serial in → JSON → Function (spara medelvärde)
+
+HTTP In → Function (hämta senaste) → HTTP Response
+```
+
+Exempel på kod i Function-noden:
+
+```js
+const sample = msg.payload;
+if (!sample || sample.type !== "average") return null;
+
+const level = Number(sample.average_level);
+if (!Number.isFinite(level) || level < 0 || level > 70) return null;
+
+flow.set("latestSensor", {
+    level: level,
+    timestamp: new Date().toISOString()
+});
+return null;
+```
+
+HTTP API:et skickar till webbappen:
+
+```json
+{
+  "level": 14.22,
+  "timestamp": "2026-12-17T09:10:00.000Z"
+}
+```
 
 #### 4. JSON och Chart.js
 - Webbsidan visar exempeldata tills sensorn skickar mätvärden
