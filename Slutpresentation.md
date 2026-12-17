@@ -26,6 +26,8 @@ Vi mäter ljudaktivitet på campus och visar när det är lugnast, så att stude
 En liten dator som läser av sensorer och kör vårt program. Vi använde en ESP8266 på ett NodeMCU-kort, som har inbyggt wifi.
 
 **Sensor**
+<img width="512" height="334" alt="Skärmbild 2026-12-17 095628" src="https://github.com/user-attachments/assets/5bcb09fd-81fd-4cd1-b48b-bba30dffa8e2" />
+
 
 Mäter något i omgivningen, här ljudnivån.
 
